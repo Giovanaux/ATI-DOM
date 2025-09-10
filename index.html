@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade DOM </title>
+</head>
+<body>
+    
+</body>
+</html>
+    <h1>Atividade DOM: Conceitos Básicos</h1>
+
+  <!-- Contador de Cliques -->
+  <div>
+    <h2>Contador de Cliques</h2>
+    <button id="increment">Incrementar</button>
+    <button id="decrement">Decrementar</button>
+    <span id="counter">0</span>
+  </div>
+
+  <!-- Campo de Texto e Parágrafos -->
+  <div>
+    <h2>Adicionar Texto Dinâmico</h2>
+    <input type="text" id="textInput" placeholder="Digite algo e pressione Enter" />
+    <div id="paragraphs"></div>
+  </div>
+
+  <!-- Contador de Caracteres -->
+  <div>
+    <h2>Contador de Caracteres</h2>
+    <span>Caracteres: <span id="charCount">0</span></span>
+  </div>
+
+  <!-- Adicionar novo item em lista -->
+  <div>
+    <h2>Adicionar Novo Item</h2>
+    <select id="listType">
+      <option value="ul">Lista Não Ordenada</option>
+      <option value="ol">Lista Ordenada</option>
+    </select>
+    <input type="text" id="listItemInput" placeholder="Digite o item da lista" />
+    <button id="addItem">Adicionar Item</button>
+    <div id="listContainer"></div>
+  </div>
+
+  <!-- Botão de Reset -->
+  <div>
+    <h2>Reset</h2>
+    <button id="reset">Limpar Tudo</button>
+  </div>
+
+  <script>
+    let counter = 0;
+
+    const incrementBtn = document.getElementById("increment");
+    const decrementBtn = document.getElementById("decrement");
+    const counterDisplay = document.getElementById("counter");
+    const textInput = document.getElementById("textInput");
+    const charCount = document.getElementById("charCount");
+    const paragraphs = document.getElementById("paragraphs");
+    const listTypeSelect = document.getElementById("listType");
+    const listItemInput = document.getElementById("listItemInput");
+    const addItemBtn = document.getElementById("addItem");
+    const listContainer = document.getElementById("listContainer");
+    const resetBtn = document.getElementById("reset");
+
+    // Incrementar contador
+    incrementBtn.addEventListener("click", () => {
+      counter++;
+      counterDisplay.textContent = counter;
+    });
+
+    // Decrementar contador com alerta se for zero
+    decrementBtn.addEventListener("click", () => {
+      if (counter > 0) {
+        counter--;
+        counterDisplay.textContent = counter;
+      } else {
+        alert("O contador já está em zero.");
+      }
+    });
+
+    // Adicionar texto com Enter
+    textInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter" && textInput.value.trim() !== "") {
+        const p = document.createElement("p");
+        p.textContent = textInput.value;
+        paragraphs.appendChild(p);
+        textInput.value = "";
+        charCount.textContent = "0";
+      }
+    });
+
+    // Contador de caracteres em tempo real
+    textInput.addEventListener("input", () => {
+      charCount.textContent = textInput.value.length;
+    });
+
+    // Adicionar item à lista
+    addItemBtn.addEventListener("click", () => {
+      const itemText = listItemInput.value.trim();
+      if (itemText === "") return;
+
+      let list = listContainer.querySelector(listTypeSelect.value);
+      if (!list) {
+        listContainer.innerHTML = "";
+        list = document.createElement(listTypeSelect.value);
+        listContainer.appendChild(list);
+      }
+
+      const li = document.createElement("li");
+      li.textContent = itemText;
+      list.appendChild(li);
+      listItemInput.value = "";
+    });
+
+    // Resetar tudo
+    resetBtn.addEventListener("click", () => {
+      counter = 0;
+      counterDisplay.textContent = "0";
+      paragraphs.innerHTML = "";
+      listContainer.innerHTML = "";
+      textInput.value = "";
+      charCount.textContent = "0";
+      listItemInput.value = "";
+    });
+  </script>
+
+</body>
+</html>
